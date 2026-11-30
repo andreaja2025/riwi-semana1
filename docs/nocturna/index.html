@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rueda Nocturna</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/output.css">
+</head>
+<!-- orden de las clases: layout, espaciado, tipografía, color/bordes y al final estados (hover, focus, dark) -->
+<body class="font-texto bg-crema text-azul dark:bg-azul dark:text-crema">
+
+    <!-- encabezado -->
+    <header class="border-b-2 border-gris/30 dark:border-gris">
+        <div class="flex flex-col items-center max-w-6xl mx-auto px-4 py-4 gap-4 md:flex-row md:justify-between md:px-8">
+            <a href="#inicio" class="font-titulo text-2xl font-black text-azul dark:text-farol">🚲 Rueda Nocturna</a>
+            <nav class="flex items-center gap-8">
+                <ul class="hidden md:flex md:gap-6">
+                    <li><a href="#rutas" class="hover:text-verde dark:hover:text-farol">Rutas</a></li>
+                    <li><a href="#como-funciona" class="hover:text-verde dark:hover:text-farol">¿Cómo funciona?</a></li>
+                    <li><a href="#inscripcion" class="hover:text-verde dark:hover:text-farol">Inscripción</a></li>
+                </ul>
+                <a href="#inscripcion" class="btn-principal">Inscríbete</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- seccion principal -->
+        <section id="inicio">
+            <div class="max-w-6xl mx-auto px-4 py-12 md:px-8 md:py-20 lg:py-24">
+
+                <p class="inline-block -rotate-2 px-3 py-1 text-sm font-bold uppercase bg-farol text-azul rounded-xl">
+                    🌙 Nuevo · Jueves a sábado
+                </p>
+
+                <h1 class="mt-6 font-titulo text-5xl font-black text-azul md:text-6xl lg:text-7xl dark:text-farol">
+                    Rueda Nocturna
+                </h1>
+
+                <p class="max-w-md mt-4 text-xl md:text-2xl">
+                    Descubre Medellín en bici cuando se encienden las luces 🚲✨
+                </p>
+
+                <ul class="flex flex-col mt-8 gap-2 text-lg sm:flex-row sm:gap-8">
+                    <li>🗺️ <strong class="text-verde dark:text-farol">3 rutas</strong></li>
+                    <li>💸 <strong class="text-verde dark:text-farol">Desde $55.000</strong></li>
+                </ul>
+
+                <a href="#rutas" class="inline-block mt-10 btn-principal">Ver rutas</a>
+
+            </div>
+        </section>
+
+        <!-- rutas -->
+        <section id="rutas">
+            <div class="max-w-6xl mx-auto px-4 py-12 md:px-8 md:py-16">
+
+                <h2 class="font-titulo text-3xl font-black text-verde md:text-4xl dark:text-farol">Rutas</h2>
+                <p class="mt-2 text-gris dark:text-crema/70">Todas salen de la sede de Rueda Libre e incluyen bicicleta, casco, luces LED, chaleco reflectivo y guía.</p>
+
+                <div class="grid grid-cols-1 mt-8 gap-8 sm:grid-cols-2 lg:grid-cols-3">
+
+                    <!-- ruta 1 -->
+                    <article class="max-w-sm overflow-hidden bg-white border-2 border-gris/30 rounded-xl shadow-md hover:border-naranja hover:shadow-xl dark:bg-white/5 dark:border-gris dark:hover:border-farol">
+                        <img src="../img/sabores-barrio.jpg" alt="Calles del centro de Medellín" class="w-full h-48 object-cover">
+                        <div class="p-5">
+                            <span class="inline-block px-3 py-1 text-xs font-bold uppercase bg-verde text-white rounded-xl">🟢 Fácil</span>
+                            <h3 class="mt-3 font-titulo text-2xl font-bold">Luces del Centro</h3>
+                            <ul class="mt-4 space-y-2">
+                                <li>
+                                    <span class="block text-xs uppercase text-gris dark:text-crema/70">Distancia</span>
+                                    <span class="text-lg font-bold">10 km</span>
+                                </li>
+                                <li>
+                                    <span class="block text-xs uppercase text-gris dark:text-crema/70">Duración</span>
+                                    <span class="text-lg font-bold">2 h</span>
+                                </li>
+                                <li>
+                                    <span class="block text-xs uppercase text-gris dark:text-crema/70">Punto de encuentro</span>
+                                    <span class="text-lg font-bold">Sede de Rueda Libre</span>
+                                </li>
+                            </ul>
+                            <p class="mt-5 font-titulo text-3xl font-black text-verde dark:text-farol">$55.000</p>
+                            <button class="w-full mt-4 btn-principal">Reservar</button>
+                        </div>
+                    </article>
+
+                    <!-- ruta 2 -->
+                    <article class="max-w-sm overflow-hidden bg-white border-2 border-gris/30 rounded-xl shadow-md hover:border-naranja hover:shadow-xl dark:bg-white/5 dark:border-gris dark:hover:border-farol">
+                        <img src="../img/rio-parques.jpg" alt="Vista de la ciudad desde un mirador" class="w-full h-48 object-cover">
+                        <div class="p-5">
+                            <span class="inline-block px-3 py-1 text-xs font-bold uppercase bg-farol text-azul rounded-xl">🟡 Medio</span>
+                            <h3 class="mt-3 font-titulo text-2xl font-bold">Miradores de la Ciudad</h3>
+                            <ul class="mt-4 space-y-2">
+                                <li>
+                                    <span class="block text-xs uppercase text-gris dark:text-crema/70">Distancia</span>
+                                    <span class="text-lg font-bold">16 km</span>
+                                </li>
+                                <li>
+                                    <span class="block text-xs uppercase text-gris dark:text-crema/70">Duración</span>
+                                    <span class="text-lg font-bold">3 h</span>
+                                </li>
+                                <li>
+                                    <span class="block text-xs uppercase text-gris dark:text-crema/70">Punto de encuentro</span>
+                                    <span class="text-lg font-bold">Sede de Rueda Libre</span>
+                                </li>
+                            </ul>
+                            <p class="mt-5 font-titulo text-3xl font-black text-verde dark:text-farol">$75.000</p>
+                            <button class="w-full mt-4 btn-principal">Reservar</button>
+                        </div>
+                    </article>
+
+                    <!-- ruta 3 -->
+                    <article class="max-w-sm overflow-hidden bg-white border-2 border-gris/30 rounded-xl shadow-md hover:border-naranja hover:shadow-xl dark:bg-white/5 dark:border-gris dark:hover:border-farol">
+                        <img src="../img/reto-palmas.jpg" alt="Carretera de Las Palmas" class="w-full h-48 object-cover">
+                        <div class="p-5">
+                            <span class="inline-block px-3 py-1 text-xs font-bold uppercase bg-naranja text-azul rounded-xl">🟠 Difícil</span>
+                            <h3 class="mt-3 font-titulo text-2xl font-bold">Luna en Las Palmas</h3>
+                            <ul class="mt-4 space-y-2">
+                                <li>
+                                    <span class="block text-xs uppercase text-gris dark:text-crema/70">Distancia</span>
+                                    <span class="text-lg font-bold">22 km</span>
+                                </li>
+                                <li>
+                                    <span class="block text-xs uppercase text-gris dark:text-crema/70">Duración</span>
+                                    <span class="text-lg font-bold">3,5 h</span>
+                                </li>
+                                <li>
+                                    <span class="block text-xs uppercase text-gris dark:text-crema/70">Punto de encuentro</span>
+                                    <span class="text-lg font-bold">Sede de Rueda Libre</span>
+                                </li>
+                            </ul>
+                            <p class="mt-5 font-titulo text-3xl font-black text-verde dark:text-farol">$95.000</p>
+                            <button class="w-full mt-4 btn-principal">Reservar</button>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- como funciona -->
+        <section id="como-funciona">
+            <div class="max-w-6xl mx-auto px-4 py-12 md:px-8 md:py-16">
+
+                <h2 class="font-titulo text-3xl font-black text-verde md:text-4xl dark:text-farol">¿Cómo funciona?</h2>
+
+                <ol class="grid grid-cols-1 mt-8 gap-8 sm:grid-cols-2 lg:grid-cols-4">
+                    <li class="p-5 bg-white border-2 border-gris/30 rounded-xl dark:bg-white/5 dark:border-gris">
+                        <span class="text-4xl">🗺️</span>
+                        <h3 class="mt-3 font-titulo text-xl font-bold">1. Elige tu ruta</h3>
+                        <p class="mt-2 text-gris dark:text-crema/70">Mira las tres rutas y escoge la que va con tu nivel.</p>
+                    </li>
+                    <li class="p-5 bg-white border-2 border-gris/30 rounded-xl dark:bg-white/5 dark:border-gris">
+                        <span class="text-4xl">📝</span>
+                        <h3 class="mt-3 font-titulo text-xl font-bold">2. Inscríbete</h3>
+                        <p class="mt-2 text-gris dark:text-crema/70">Deja tu correo y tu celular y separa tu cupo.</p>
+                    </li>
+                    <li class="p-5 bg-white border-2 border-gris/30 rounded-xl dark:bg-white/5 dark:border-gris">
+                        <span class="text-4xl">🪖</span>
+                        <h3 class="mt-3 font-titulo text-xl font-bold">3. Recoge tu equipo</h3>
+                        <p class="mt-2 text-gris dark:text-crema/70">En la sede te damos bici, casco, luces y chaleco.</p>
+                    </li>
+                    <li class="p-5 bg-white border-2 border-gris/30 rounded-xl dark:bg-white/5 dark:border-gris">
+                        <span class="text-4xl">🚴</span>
+                        <h3 class="mt-3 font-titulo text-xl font-bold">4. Rueda</h3>
+                        <p class="mt-2 text-gris dark:text-crema/70">Sal con el guía y disfruta la ciudad de noche.</p>
+                    </li>
+                </ol>
+
+            </div>
+        </section>
+
+        <!-- franja de inscripcion -->
+        <section id="inscripcion" class="bg-azul text-crema border-y-2 border-azul dark:bg-white/5 dark:border-gris">
+            <div class="flex flex-col items-start max-w-6xl mx-auto px-4 py-12 gap-6 md:flex-row md:justify-between md:items-center md:px-8 md:py-16">
+                <div>
+                    <h2 class="font-titulo text-3xl font-black text-farol md:text-4xl">¿Te le mides a la noche? 🌙</h2>
+                    <p class="mt-2 text-lg">Cupos limitados de jueves a sábado a las 7:30 p. m.</p>
+                </div>
+                <button class="btn-principal">Inscríbete</button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- pie de pagina -->
+    <footer>
+        <div class="flex flex-col max-w-6xl mx-auto px-4 py-10 gap-6 md:flex-row md:justify-between md:px-8">
+            <div>
+                <p class="font-titulo text-xl font-black text-azul dark:text-farol">🚲 Rueda Nocturna</p>
+                <p class="mt-2 text-gris dark:text-crema/70">Una campaña de Rueda Libre.</p>
+            </div>
+            <div>
+                <p class="font-bold">Horario</p>
+                <p class="mt-2 text-gris dark:text-crema/70">Jueves a sábado, 7:30 p. m.</p>
+            </div>
+            <div>
+                <p class="font-bold">Contacto</p>
+                <p class="mt-2 text-gris dark:text-crema/70">Sede de Rueda Libre, Medellín</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

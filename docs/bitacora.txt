@@ -264,3 +264,142 @@ El botón en Bootstrap (semana 2): usé btn btn-naranja-pedal btn-lg. La clase b
 El botón en Tailwind (hoy): lo hice con clases sueltas: bg-orange-400, text-slate-900, font-bold, uppercase, px-8, py-3, rounded-lg y hover:bg-orange-300. No tuve que escribir nada de CSS.
 
 Diferencia clave: Bootstrap ya trae los componentes hechos y uno los personaliza, en cambio Tailwind no trae componentes, trae clases pequeñas y uno arma el diseño juntándolas. Con Tailwind el HTML queda más largo pero el diseño queda más propio.
+
+
+Punto: Del prototipo al proyecto real (CLI y botones)
+
+Instalé Node.js y dentro de nocturna/ corrí npm install tailwindcss @tailwindcss/cli. Creé src/input.css con @import "tailwindcss"; y un .gitignore con node_modules/ para que no se suba esa carpeta (pesa un montón).
+Para generar el CSS uso: npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch (también lo dejé como npm run dev para no escribir todo eso). Mientras está en --watch, cada vez que guardo el html se actualiza output.css solo.
+Pasé la sección principal del prototipo a index.html y ahí enlacé src/output.css en vez del Play CDN.
+
+Qué encontré en output.css:
+- bg-yellow-300 (sí la uso): aparece.
+- bg-pink-500 (no la uso): no aparece.
+Esto pasa porque Tailwind revisa mis archivos, mira qué clases escribí y solo genera esas. Las que no uso no las mete, por eso el archivo queda pequeño.
+
+Botones: hice tres, principal (amarillo), secundario (cyan) y de contorno (borde amarillo). Todos cambian de color con hover:. Como les quité el contorno del navegador con focus:outline-none, les puse un anillo con focus:ring-4 para que se note cuando llego con Tab.
+
+
+Punto: Cards de rutas nocturnas
+
+En index.html hice la sección Rutas con las tres cards, una debajo de otra. Cada card tiene la imagen (w-full y h-48 para que todas midan lo mismo), la etiqueta del nivel, el nombre, la lista con distancia, duración y punto de encuentro, el precio grande y el botón principal de los botones que hice antes.
+
+Las etiquetas tienen un color por nivel: verde para Fácil, naranja para Medio y rojo para Difícil. Además dicen el nivel en texto, así no depende solo del color.
+
+En la lista puse el nombre del dato pequeño y en un color más clarito (text-xs, text-indigo-300) y el valor en negrita y más grande (font-bold, text-lg).
+
+Al pasar el mouse la card cambia el borde a amarillo y la sombra se hace más fuerte (hover:border-yellow-300 y hover:shadow-xl). No usé nada que la mueva, entonces el contenido se queda quieto.
+
+Las tres cards tienen las mismas clases, solo cambian los datos y el color de la etiqueta.
+
+
+Punto: Kit de componentes v0.1
+
+Creé componentes.html con todo el kit: los tres botones, una card, tres alertas (información, éxito y advertencia) y dos campos (correo y celular).
+Las alertas tienen fondo clarito, un borde grueso a la izquierda (border-l-8), el título en negrita y el texto. A la de éxito le puse role="alert" para que el lector de pantalla la lea como aviso.
+Los campos tienen su label con for igual al id del input, borde, relleno, placeholder de ejemplo, un texto de ayuda abajo y cuando les doy clic o llego con Tab se pone el borde amarillo y el anillo cyan.
+
+Reglas del kit:
+- Bordes: todo usa rounded-xl (botones, cards, alertas, campos y etiquetas). En index.html cambié los rounded-full y rounded-2xl para que quede igual.
+- Espaciado: botones y campos con py-3 (px-6 los botones, px-4 los campos), cajas por dentro con p-5, separación entre cosas con gap-4 o space-y-4.
+- Colores: fondo indigo-950, cajas indigo-900 con borde indigo-700, amarillo yellow-300 para lo principal, cyan para lo secundario y el foco (focus:ring-4 focus:ring-cyan-300). Verde, naranja y rojo solo para niveles y alertas.
+- Bordes de 2px (border-2) en cards, campos y botón de contorno.
+
+
+Punto: Maquetación de la landing
+
+Armé toda la landing en index.html con header, main (una section por bloque, cada una con su id: inicio, rutas, como-funciona e inscripcion) y footer.
+Todas las secciones tienen adentro el mismo div con max-w-6xl mx-auto px-6, así todo queda centrado y del mismo ancho.
+El header lo hice con flex, justify-between e items-center: el logo a la izquierda y los enlaces con el botón Inscríbete a la derecha. Los enlaces llevan a #rutas, #como-funciona e #inscripcion.
+Las rutas van en grid grid-cols-3 gap-8.
+Para los 4 pasos de ¿Cómo funciona? usé grid grid-cols-4 y no flex, porque quiero que las cuatro cajas midan lo mismo y queden alineadas como columnas, y con grid eso sale solo. Con flex me tocaba ponerle el ancho a cada una.
+El footer tiene tres bloques (marca, horario y contacto) con flex y justify-between.
+Los botones y las cards los copié tal cual de componentes.html, sin cambiarles clases. Quité la sección de botones de la landing porque ya está en la página de componentes.
+
+
+Punto: Responsive (mobile-first)
+
+Lo que se rompía a 360 px:
+- El header no cabía: el logo se partía en dos líneas, los enlaces se salían y el botón Inscríbete quedaba por fuera de la pantalla.
+- Salía scroll horizontal.
+- El título Rueda Nocturna era muy grande y se cortaba.
+- Las 3 cards de rutas quedaban súper flacas y cortadas.
+- Los 4 pasos quedaban con el texto de una palabra por línea.
+
+Lo que cambié:
+- Clases sin prefijo para el celular y sm:, md: y lg: para pantallas más grandes.
+- Rutas: grid-cols-1, sm:grid-cols-2 y lg:grid-cols-3.
+- Pasos: grid-cols-1, sm:grid-cols-2 y lg:grid-cols-4.
+- Header: flex-col en el celular y md:flex-row desde md. Los enlaces tienen hidden y md:flex, así en el celular solo se ve el logo y el botón Inscríbete.
+- Título: text-5xl, md:text-6xl y lg:text-7xl. Los h2 text-3xl y md:text-4xl.
+- Relleno de las secciones: px-4 py-12 en el celular y md:px-8 md:py-16 en pantallas grandes.
+- La franja y el footer también pasan de columna (flex-col) a fila (md:flex-row).
+
+Pruebas en modo dispositivo:
+
+| Ancho   | Header                          | Rutas       | Pasos       | Scroll horizontal |
+|---------|---------------------------------|-------------|-------------|-------------------|
+| 360 px  | Apilado, solo logo y botón      | 1 columna   | 1 columna   | No                |
+| 768 px  | En fila con enlaces y botón     | 2 columnas  | 2 columnas  | No                |
+| 1024 px | En fila con enlaces y botón     | 3 columnas  | 4 columnas  | No                |
+| 1280 px | En fila con enlaces y botón     | 3 columnas  | 4 columnas  | No                |
+
+
+Punto: Tema de marca y modo oscuro
+
+En src/input.css agregué @theme con los colores de Rueda Libre y el nuevo Amarillo Farol:
+--color-verde (#1E7A4F), --color-naranja (#F39A2B), --color-azul (#14213D), --color-crema (#FAF6EF), --color-gris (#5B6470) y --color-farol (#FFD166).
+Y las fuentes: --font-titulo (Montserrat) y --font-texto (Open Sans), que cargo desde Google Fonts en el head.
+Con eso Tailwind me crea clases como bg-azul, text-farol, font-titulo, etc.
+
+Cambié todos los colores de Tailwind (indigo, yellow, cyan...) por los de la marca en index.html y componentes.html. Solo dejé white en el fondo de las cards.
+Ahora el modo claro es fondo crema con texto azul, y con dark: (que sigue lo que tenga el sistema) pasa a fondo azul noche con textos crema y títulos en amarillo farol. Le puse dark: a fondos, textos, cards, bordes y campos.
+
+Contraste en modo oscuro (fondo Azul Noche #14213D):
+
+| Combinación                    | Contraste | ¿Cumple 4.5:1?               |
+|--------------------------------|-----------|------------------------------|
+| Crema sobre Azul Noche         | 14.83:1   | Sí                           |
+| Amarillo Farol sobre Azul Noche| 11.08:1   | Sí                           |
+| Crema al 70% sobre Azul Noche  | 7.88:1    | Sí                           |
+| Azul Noche sobre Amarillo Farol| 11.08:1   | Sí (botón principal)         |
+| Blanco sobre Verde Ruta        | 5.31:1    | Sí (botón secundario)        |
+| Verde Ruta sobre Azul Noche    | 3.01:1    | No                           |
+| Gris Asfalto sobre Azul Noche  | 2.66:1    | No                           |
+
+Lo que corregí: en modo claro los títulos y precios son verdes y los textos secundarios grises, pero en oscuro no se leían. Por eso en oscuro los cambié con dark:text-farol (títulos y precios) y dark:text-crema/70 (textos secundarios).
+
+Lo probé con DevTools en Rendering, poniendo prefers-color-scheme: dark, y todas las secciones cambian. Quitándolo vuelve al modo claro normal.
+
+
+Punto: Código legible y Bootstrap vs Tailwind
+
+Clases que más se repetían en index.html:
+- Botón principal (bg-farol text-azul font-bold px-6 py-3 rounded-xl shadow-md hover:bg-naranja focus:...): 6 veces.
+- Etiqueta de dato de las cards (block text-xs uppercase text-gris dark:text-crema/70): 9 veces.
+- Valor del dato (font-bold text-lg): 9 veces.
+- Caja de los pasos: 4 veces.
+- Card de ruta: 3 veces.
+- Etiqueta de nivel (inline-block px-3 py-1 text-xs font-bold uppercase rounded-xl): 3 veces.
+
+Lo que hice: en input.css creé con @layer components y @apply solo tres clases: btn-principal, btn-secundario y btn-contorno. Ahora los botones de la landing y del kit usan esas clases y quedaron mucho más cortos. Las cards y lo demás los dejé con las clases del kit, iguales en todas partes.
+También ordené las clases de cada elemento así: layout, espaciado, tipografía, color/bordes y al final los estados (hover, focus, dark).
+La página se ve igual que antes en claro, en oscuro y en celular.
+
+Tamaños (medidos en Network):
+| Archivo                                  | Tamaño   | Transferido (gzip) |
+|------------------------------------------|----------|--------------------|
+| output.css de Tailwind (sin --minify)    | 25 KB    | -                  |
+| output.css de Tailwind (con --minify)    | 20 KB    | 4 KB               |
+| bootstrap.min.css (sitio v2.0)           | 226 KB   | 30 KB              |
+| bootstrap.bundle.min.js (sitio v2.0)     | 78 KB    | 23 KB              |
+
+Bootstrap carga 304 KB entre CSS y JS (53 KB transferidos) y Tailwind solo 20 KB (4 KB transferidos), porque solo trae las clases que uso.
+
+Comparativa:
+- Curva de aprendizaje: Bootstrap me pareció más fácil al principio, con btn, card y row ya tenía algo bonito. Con Tailwind me tocó aprender muchas clases y al principio el HTML se ve enredado, pero se parece mucho a CSS normal entonces se entiende rápido.
+- Personalización: en Bootstrap para poner los colores de Rueda Libre tuve que sobrescribir variables en styles.css. En Tailwind con @theme puse los colores y fuentes y ya me crea las clases, fue más fácil hacer algo con cara propia.
+- Tamaño final: Tailwind gana por mucho, 20 KB contra 304 KB de Bootstrap.
+- Casos de uso: Bootstrap sirve para hacer algo rápido que funcione, como un panel o una página interna, y trae JavaScript para modales, menús, etc. Tailwind sirve más cuando el diseño tiene que ser único, como esta landing.
+
+Recomendación para Rueda Libre: Tailwind. El cliente quiere un sitio que no se vea como todos los de Bootstrap, ya tenemos los colores y fuentes en @theme, el kit de componentes listo y el CSS pesa mucho menos, que importa porque casi todos entran desde el celular. Lo único es que cosas como el menú desplegable o los modales toca hacerlas aparte porque Tailwind no trae JavaScript.

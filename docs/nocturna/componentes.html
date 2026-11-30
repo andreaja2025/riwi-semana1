@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rueda Nocturna - Componentes</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/output.css">
+</head>
+<body class="bg-crema text-azul font-texto dark:bg-azul dark:text-crema">
+
+    <header class="px-6 py-8 md:px-16 lg:px-32">
+        <a href="index.html" class="text-verde rounded-xl hover:text-naranja focus:outline-none focus:ring-4 focus:ring-verde dark:text-farol dark:focus:ring-crema">← Volver a la landing</a>
+        <h1 class="font-titulo text-4xl font-black text-azul mt-4 md:text-5xl dark:text-farol">Kit de componentes 🌙</h1>
+        <p class="mt-2 text-gris dark:text-crema/70">Rueda Nocturna v0.1</p>
+    </header>
+
+    <main class="px-6 pb-16 md:px-16 lg:px-32 space-y-12">
+
+        <!-- botones -->
+        <section>
+            <h2 class="font-titulo text-2xl font-bold text-verde dark:text-farol">Botones</h2>
+            <div class="mt-4 flex flex-col gap-4 sm:flex-row">
+                <button class="btn-principal">
+                    Principal
+                </button>
+                <button class="btn-secundario">
+                    Secundario
+                </button>
+                <button class="btn-contorno">
+                    Contorno
+                </button>
+            </div>
+        </section>
+
+        <!-- card -->
+        <section>
+            <h2 class="font-titulo text-2xl font-bold text-verde dark:text-farol">Card</h2>
+            <article class="mt-4 max-w-sm bg-white border-2 border-gris/30 rounded-xl overflow-hidden shadow-md hover:border-naranja hover:shadow-xl dark:bg-white/5 dark:border-gris dark:hover:border-farol">
+                <img src="../img/sabores-barrio.jpg" alt="Calles del centro de Medellín" class="w-full h-48 object-cover">
+                <div class="p-5">
+                    <span class="inline-block bg-verde text-white text-xs font-bold uppercase px-3 py-1 rounded-xl">🟢 Fácil</span>
+                    <h3 class="font-titulo text-2xl font-bold mt-3">Luces del Centro</h3>
+                    <ul class="mt-4 space-y-2">
+                        <li>
+                            <span class="block text-xs uppercase text-gris dark:text-crema/70">Distancia</span>
+                            <span class="font-bold text-lg">10 km</span>
+                        </li>
+                        <li>
+                            <span class="block text-xs uppercase text-gris dark:text-crema/70">Duración</span>
+                            <span class="font-bold text-lg">2 h</span>
+                        </li>
+                        <li>
+                            <span class="block text-xs uppercase text-gris dark:text-crema/70">Punto de encuentro</span>
+                            <span class="font-bold text-lg">Sede de Rueda Libre</span>
+                        </li>
+                    </ul>
+                    <p class="font-titulo text-3xl font-black text-verde mt-5 dark:text-farol">$55.000</p>
+                    <button class="w-full mt-4 btn-principal">
+                        Reservar
+                    </button>
+                </div>
+            </article>
+        </section>
+
+        <!-- alertas -->
+        <section>
+            <h2 class="font-titulo text-2xl font-bold text-verde dark:text-farol">Alertas</h2>
+            <div class="mt-4 max-w-xl space-y-4">
+
+                <div class="bg-azul/10 border-l-8 border-azul p-5 rounded-xl dark:bg-crema/10 dark:border-crema">
+                    <p class="font-titulo font-bold text-lg">ℹ️ Información</p>
+                    <p>Las salidas son de jueves a sábado a las 7:30 p. m.</p>
+                </div>
+
+                <div role="alert" class="bg-verde/15 border-l-8 border-verde p-5 rounded-xl dark:bg-verde/25">
+                    <p class="font-titulo font-bold text-lg">✅ ¡Listo!</p>
+                    <p>Tu inscripción a Rueda Nocturna quedó registrada.</p>
+                </div>
+
+                <div class="bg-naranja/20 border-l-8 border-naranja p-5 rounded-xl">
+                    <p class="font-titulo font-bold text-lg">⚠️ Advertencia</p>
+                    <p>Si llueve, el recorrido puede cambiar de horario.</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- campos -->
+        <section>
+            <h2 class="font-titulo text-2xl font-bold text-verde dark:text-farol">Campos de formulario</h2>
+            <form class="mt-4 max-w-xl space-y-4">
+
+                <div>
+                    <label for="correo" class="block font-bold mb-2">Correo electrónico</label>
+                    <input type="email" id="correo" name="correo" placeholder="tucorreo@ejemplo.com"
+                           class="w-full bg-white border-2 border-gris/30 px-4 py-3 rounded-xl placeholder:text-gris focus:outline-none focus:border-verde focus:ring-4 focus:ring-farol dark:bg-white/5 dark:border-gris dark:placeholder:text-crema/60 dark:focus:border-farol dark:focus:ring-verde">
+                    <p class="text-sm text-gris mt-2 dark:text-crema/70">Te enviamos ahí la confirmación.</p>
+                </div>
+
+                <div>
+                    <label for="celular" class="block font-bold mb-2">Celular</label>
+                    <input type="tel" id="celular" name="celular" placeholder="3001234567"
+                           class="w-full bg-white border-2 border-gris/30 px-4 py-3 rounded-xl placeholder:text-gris focus:outline-none focus:border-verde focus:ring-4 focus:ring-farol dark:bg-white/5 dark:border-gris dark:placeholder:text-crema/60 dark:focus:border-farol dark:focus:ring-verde">
+                    <p class="text-sm text-gris mt-2 dark:text-crema/70">10 números, sin espacios.</p>
+                </div>
+
+            </form>
+        </section>
+
+    </main>
+
+</body>
+</html>
