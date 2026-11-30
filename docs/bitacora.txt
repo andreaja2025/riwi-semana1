@@ -429,3 +429,21 @@ Pruebas:
 - Datos malos (nombre "Al", correo "ana@", celular que empieza por 2, 5 acompañantes): no deja enviar.
 - Completo: sí se envía.
 - Con el teclado: con Tab paso por todos los campos, con las flechas cambio los radio, con espacio marco la casilla y con Enter envío.
+
+
+Punto: Contrarreloj 2 - Un solo ecosistema
+
+Tiempo real: ____ minutos (de 40).
+
+En el sitio v2.0 (Bootstrap):
+- Agregué "Rueda Nocturna" en la navbar de las tres páginas, con un ícono de luna. Desde index.html va a nocturna/index.html y desde las páginas de la carpeta paginas/ va a ../nocturna/index.html.
+- Puse una cuarta diapositiva en el carrusel con su indicador, con el texto de la campaña y un botón "Conoce la campaña" que lleva a la landing.
+
+En la landing (Tailwind):
+- El logo ahora lleva a ../index.html (inicio del sitio).
+- Agregué el botón "Reserva tu bici" (btn-contorno) que va a ../paginas/reservas.html.
+- En el pie puse los mismos datos del sitio: ruedalibre@gmail.com, la descripción de Rueda Libre y enlaces para volver al sitio y a reservas.
+
+Marca: revisé que los colores fueran los mismos en styles.css (variables del sitio) y en @theme: verde #1E7A4F, naranja #F39A2B, azul #14213D, crema #FAF6EF y gris #5B6470. Le agregué al styles.css la variable --farol: #FFD166 para que también esté en el sitio. Las fuentes son las mismas en los dos: Montserrat para títulos y Open Sans para texto.
+
+Revisé todos los enlaces en local y ninguno da error.

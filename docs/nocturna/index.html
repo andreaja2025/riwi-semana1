@@ -15,7 +15,7 @@
     <!-- encabezado -->
     <header class="border-b-2 border-gris/30 dark:border-gris">
         <div class="flex flex-col items-center max-w-6xl mx-auto px-4 py-4 gap-4 md:flex-row md:justify-between md:px-8">
-            <a href="#inicio" class="font-titulo text-2xl font-black text-azul dark:text-farol">🚲 Rueda Nocturna</a>
+            <a href="../index.html" class="font-titulo text-2xl font-black text-azul dark:text-farol" title="Ir a Rueda Libre">🚲 Rueda Nocturna</a>
             <nav class="flex items-center gap-8">
                 <ul class="hidden md:flex md:gap-6">
                     <li><a href="#rutas" class="hover:text-verde dark:hover:text-farol">Rutas</a></li>
@@ -50,7 +50,10 @@
                     <li>💸 <strong class="text-verde dark:text-farol">Desde $55.000</strong></li>
                 </ul>
 
-                <a href="#rutas" class="inline-block mt-10 btn-principal">Ver rutas</a>
+                <div class="flex flex-wrap mt-10 gap-4">
+                    <a href="#rutas" class="btn-principal">Ver rutas</a>
+                    <a href="../paginas/reservas.html" class="btn-contorno">Reserva tu bici</a>
+                </div>
 
             </div>
         </section>
@@ -281,20 +284,25 @@
 
     </main>
 
-    <!-- pie de pagina -->
+    <!-- pie de pagina (mismos datos que el sitio) -->
     <footer>
         <div class="flex flex-col max-w-6xl mx-auto px-4 py-10 gap-6 md:flex-row md:justify-between md:px-8">
             <div>
-                <p class="font-titulo text-xl font-black text-azul dark:text-farol">🚲 Rueda Nocturna</p>
-                <p class="mt-2 text-gris dark:text-crema/70">Una campaña de Rueda Libre.</p>
-            </div>
-            <div>
-                <p class="font-bold">Horario</p>
-                <p class="mt-2 text-gris dark:text-crema/70">Jueves a sábado, 7:30 p. m.</p>
+                <p class="font-titulo text-xl font-black text-azul dark:text-farol">🚲 Rueda Libre</p>
+                <p class="mt-2 text-gris dark:text-crema/70">Alquiler de bicicletas y recorridos guiados en Medellín.</p>
+                <p class="mt-2 text-gris dark:text-crema/70">Rueda Nocturna: jueves a sábado, 7:30 p. m.</p>
             </div>
             <div>
                 <p class="font-bold">Contacto</p>
-                <p class="mt-2 text-gris dark:text-crema/70">Sede de Rueda Libre, Medellín</p>
+                <p class="mt-2"><a href="mailto:ruedalibre@gmail.com" class="underline text-verde hover:text-naranja dark:text-farol">ruedalibre@gmail.com</a></p>
+            </div>
+            <div>
+                <p class="font-bold">Rueda Libre</p>
+                <ul class="mt-2 space-y-1">
+                    <li><a href="../index.html" class="underline text-verde hover:text-naranja dark:text-farol">Volver al sitio</a></li>
+                    <li><a href="../paginas/reservas.html" class="underline text-verde hover:text-naranja dark:text-farol">Reserva tu bici</a></li>
+                </ul>
+                <p class="mt-2 text-sm text-gris dark:text-crema/70">&copy; 2026 Rueda Libre. Todos los derechos reservados.</p>
             </div>
         </div>
     </footer>
