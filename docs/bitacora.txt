@@ -304,3 +304,14 @@ Reglas del kit:
 - Espaciado: botones y campos con py-3 (px-6 los botones, px-4 los campos), cajas por dentro con p-5, separación entre cosas con gap-4 o space-y-4.
 - Colores: fondo indigo-950, cajas indigo-900 con borde indigo-700, amarillo yellow-300 para lo principal, cyan para lo secundario y el foco (focus:ring-4 focus:ring-cyan-300). Verde, naranja y rojo solo para niveles y alertas.
 - Bordes de 2px (border-2) en cards, campos y botón de contorno.
+
+
+Punto: Maquetación de la landing
+
+Armé toda la landing en index.html con header, main (una section por bloque, cada una con su id: inicio, rutas, como-funciona e inscripcion) y footer.
+Todas las secciones tienen adentro el mismo div con max-w-6xl mx-auto px-6, así todo queda centrado y del mismo ancho.
+El header lo hice con flex, justify-between e items-center: el logo a la izquierda y los enlaces con el botón Inscríbete a la derecha. Los enlaces llevan a #rutas, #como-funciona e #inscripcion.
+Las rutas van en grid grid-cols-3 gap-8.
+Para los 4 pasos de ¿Cómo funciona? usé grid grid-cols-4 y no flex, porque quiero que las cuatro cajas midan lo mismo y queden alineadas como columnas, y con grid eso sale solo. Con flex me tocaba ponerle el ancho a cada una.
+El footer tiene tres bloques (marca, horario y contacto) con flex y justify-between.
+Los botones y las cards los copié tal cual de componentes.html, sin cambiarles clases. Quité la sección de botones de la landing porque ya está en la página de componentes.
