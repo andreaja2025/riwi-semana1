@@ -403,3 +403,29 @@ Comparativa:
 - Casos de uso: Bootstrap sirve para hacer algo rápido que funcione, como un panel o una página interna, y trae JavaScript para modales, menús, etc. Tailwind sirve más cuando el diseño tiene que ser único, como esta landing.
 
 Recomendación para Rueda Libre: Tailwind. El cliente quiere un sitio que no se vea como todos los de Bootstrap, ya tenemos los colores y fuentes en @theme, el kit de componentes listo y el CSS pesa mucho menos, que importa porque casi todos entran desde el celular. Lo único es que cosas como el menú desplegable o los modales toca hacerlas aparte porque Tailwind no trae JavaScript.
+
+
+DÍA 3
+
+Punto: Contrarreloj 1 - Inscripción a Rueda Nocturna
+
+Tiempo real: ____ minutos (de 40).
+
+Cambié la franja de inscripción por una sección con el formulario. Lo dividí en dos fieldset con su legend: "Tus datos" y "Tu recorrido".
+Controles que usé:
+- Nombre: input text con required y minlength="3".
+- Correo: input email con required.
+- Celular: input tel con required y pattern="3[0-9]{9}" con title, para que sean 10 números y empiece por 3.
+- Ruta y nivel de experiencia: select, con una primera opción vacía para que toque escoger.
+- Acompañantes: input number con min="0" y max="3".
+- Día de salida y bicicleta propia: radio, cada grupo en su propio fieldset con legend.
+- Condiciones: checkbox con required.
+Todos los campos tienen su label (con for e id, o el input dentro del label en los radio y la casilla).
+
+Estilo: usé los campos del kit, los cortos en dos columnas desde md (grid md:grid-cols-2) y con dark: para el modo oscuro.
+
+Pruebas:
+- Vacío: no deja enviar, sale el mensaje en el primer campo.
+- Datos malos (nombre "Al", correo "ana@", celular que empieza por 2, 5 acompañantes): no deja enviar.
+- Completo: sí se envía.
+- Con el teclado: con Tab paso por todos los campos, con las flechas cambio los radio, con espacio marco la casilla y con Enter envío.
