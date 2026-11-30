@@ -123,62 +123,62 @@ PRUEBAS DE VALIDACIÓN DEL FORMULARIO
 Campo: Nombre completo
 Dato de prueba: Ana
 Resultado esperado: Aceptado
-Resultado obtenido: __________
+Resultado obtenido: Aceptado
 
 Campo: Nombre completo
 Dato de prueba: Al
 Resultado esperado: Rechazado por tener menos de 3 caracteres
-Resultado obtenido: __________
+Resultado obtenido: Rechazado
 
 Campo: Documento
 Dato de prueba: 123456
 Resultado esperado: Aceptado
-Resultado obtenido: __________
+Resultado obtenido: Aceptado
 
 Campo: Documento
 Dato de prueba: ABC123
 Resultado esperado: Rechazado por contener letras
-Resultado obtenido: __________
+Resultado obtenido: Rechazado
 
 Campo: Celular
 Dato de prueba: 3001234567
 Resultado esperado: Aceptado
-Resultado obtenido: __________
+Resultado obtenido: Aceptado
 
 Campo: Celular
 Dato de prueba: 1234567890
 Resultado esperado: Rechazado por no comenzar por 3
-Resultado obtenido: __________
+Resultado obtenido: Rechazado
 
 Campo: Celular
 Dato de prueba: 300123
 Resultado esperado: Rechazado por tener menos de 10 dígitos
-Resultado obtenido: __________
+Resultado obtenido: Rechazado
 
 Campo: Fecha del alquiler
 Dato de prueba: 2026-10-31
 Resultado esperado: Rechazado por estar fuera del rango permitido
-Resultado obtenido: __________
+Resultado obtenido: Aceptado (no salió lo esperado: el rango de fechas ahora empieza el 2026-10-26, entonces el 31 de octubre sí entra)
 
 Campo: Fecha del alquiler
 Dato de prueba: 2026-11-15
 Resultado esperado: Aceptado
-Resultado obtenido: __________
+Resultado obtenido: Aceptado
 
 Campo: Cantidad de bicicletas
 Dato de prueba: 7
 Resultado esperado: Rechazado por superar el máximo de 6
-Resultado obtenido: __________
+Resultado obtenido: Rechazado, sale que el valor debe ser menor o igual que 6
 
 Campo: Comentarios
 Dato de prueba: Más de 300 caracteres
 Resultado esperado: No permite superar los 300 caracteres
-Resultado obtenido: __________
+Resultado obtenido: No deja escribir más de 300 (maxlength="300")
 
 Campo: Políticas de alquiler
 Dato de prueba: Casilla sin marcar
 Resultado esperado: Rechazado por no aceptar las políticas
-Resultado obtenido: __________
+Resultado obtenido: Rechazado, no deja enviar
 
 MINIRETO: AUDITORÍA DE ACCESIBILIDAD, CONTRASTE Y PUBLICACIÓN
 
@@ -237,13 +237,13 @@ Organicé los servicios en tarjetas con relleno, borde, esquinas redondeadas y s
 Mejoré las tablas con relleno en las celdas y encabezados verdes con texto blanco. Organicé el formulario con etiquetas encima de los campos, campos de ancho completo y mayor separación entre grupos.
 
 Mediciones en DevTools (Computed):
-- Tarjeta con content-box: ____ px
-- Tarjeta con border-box: ____ px
-- Ancho de contenido usado: ____ px
-- Padding horizontal total: ____ px
-- Bordes horizontales totales: ____ px
+- Tarjeta con content-box: 295 px
+- Tarjeta con border-box: 261 px
+- Ancho de contenido usado: 227 px
+- Padding horizontal total: 32 px (16 + 16)
+- Bordes horizontales totales: 2 px (1 + 1)
 
-La diferencia observada fue: ____ px.
+La diferencia observada fue: 34 px (el padding más los bordes).
 
 Pruebas realizadas:
 - Verifiqué box-sizing en Computed.
@@ -409,7 +409,7 @@ DÍA 3
 
 Punto: Contrarreloj 1 - Inscripción a Rueda Nocturna
 
-Tiempo real: ____ minutos (de 40).
+Tiempo real: 36 minutos (de 40).
 
 Cambié la franja de inscripción por una sección con el formulario. Lo dividí en dos fieldset con su legend: "Tus datos" y "Tu recorrido".
 Controles que usé:
@@ -433,7 +433,7 @@ Pruebas:
 
 Punto: Contrarreloj 2 - Un solo ecosistema
 
-Tiempo real: ____ minutos (de 40).
+Tiempo real: 33 minutos (de 40).
 
 En el sitio v2.0 (Bootstrap):
 - Agregué "Rueda Nocturna" en la navbar de las tres páginas, con un ícono de luna. Desde index.html va a nocturna/index.html y desde las páginas de la carpeta paginas/ va a ../nocturna/index.html.
@@ -451,7 +451,7 @@ Revisé todos los enlaces en local y ninguno da error.
 
 Punto: Contrarreloj 3 - Planes Rueda Nocturna
 
-Tiempo real: ____ minutos (de 45).
+Tiempo real: 42 minutos (de 45).
 
 Hice la sección Planes (id="planes") con las tres cards: Individual, Pareja y Grupo. También le agregué el enlace "Planes" al header.
 - La cuadrícula es grid grid-cols-1 en el celular y lg:grid-cols-3 desde lg. Como es grid, las tres cards quedan de la misma altura solas.
@@ -467,3 +467,33 @@ Medidas en DevTools (Computed), a 1280px:
 - Grupo: 341 x 414 px, padding 24px.
 A 360px quedan en una columna y no hay scroll horizontal.
 En modo oscuro los precios pasan a amarillo farol y los textos a crema, todo pasa 4.5:1.
+
+
+Punto: Lanzamiento Rueda Nocturna
+
+Lista de verificación final:
+- Estructura semántica (header, main, section, footer) en el sitio y en la landing: ok.
+- Todas las imágenes tienen alt: ok.
+- Un solo h1 por página y los h2/h3 en orden: ok.
+- Contraste revisado en claro y en oscuro: ok.
+- Se puede usar todo con el teclado: ok.
+- Formularios con validación (reservas e inscripción): ok.
+- Responsive a 360, 768 y 1280 px: ok.
+- Modo claro y oscuro en la landing: ok.
+- Sin errores 404 en local: ok.
+- Sin estilos en línea ni etiquetas style: ok.
+- output.css minificado (npm run build) y subido: ok.
+
+Validador del W3C:
+- nocturna/index.html: sin errores.
+- paginas/reservas.html: tenía 1 error, el modal de las políticas tenía aria-labelledby sin role. Le puse role="dialog" y quedó sin errores.
+- También pasé index.html, tarifas.html y componentes.html y no salieron errores.
+
+Pasé la bitácora al README.md con: descripción, enlaces, páginas, tecnologías, la recomendación de framework, capturas (escritorio, celular y modo oscuro), aprendizajes y autora. Las capturas están en img/capturas/.
+
+Demo (3 minutos):
+1. Contexto: Rueda Libre quiere vender recorridos de noche y necesitaba una landing que no pareciera de Bootstrap.
+2. Recorrido: sitio → clic en Rueda Nocturna (navbar o carrusel) → landing → rutas y planes → inscripción. Mostrar en modo celular y en modo oscuro.
+3. Decisiones técnicas:
+   - Usar grid para rutas, pasos y planes porque así las cajas quedan del mismo tamaño solas.
+   - Poner los colores en @theme y cambiar en modo oscuro el verde y el gris por farol y crema por el contraste.
