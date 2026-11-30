@@ -370,3 +370,36 @@ Contraste en modo oscuro (fondo Azul Noche #14213D):
 Lo que corregí: en modo claro los títulos y precios son verdes y los textos secundarios grises, pero en oscuro no se leían. Por eso en oscuro los cambié con dark:text-farol (títulos y precios) y dark:text-crema/70 (textos secundarios).
 
 Lo probé con DevTools en Rendering, poniendo prefers-color-scheme: dark, y todas las secciones cambian. Quitándolo vuelve al modo claro normal.
+
+
+Punto: Código legible y Bootstrap vs Tailwind
+
+Clases que más se repetían en index.html:
+- Botón principal (bg-farol text-azul font-bold px-6 py-3 rounded-xl shadow-md hover:bg-naranja focus:...): 6 veces.
+- Etiqueta de dato de las cards (block text-xs uppercase text-gris dark:text-crema/70): 9 veces.
+- Valor del dato (font-bold text-lg): 9 veces.
+- Caja de los pasos: 4 veces.
+- Card de ruta: 3 veces.
+- Etiqueta de nivel (inline-block px-3 py-1 text-xs font-bold uppercase rounded-xl): 3 veces.
+
+Lo que hice: en input.css creé con @layer components y @apply solo tres clases: btn-principal, btn-secundario y btn-contorno. Ahora los botones de la landing y del kit usan esas clases y quedaron mucho más cortos. Las cards y lo demás los dejé con las clases del kit, iguales en todas partes.
+También ordené las clases de cada elemento así: layout, espaciado, tipografía, color/bordes y al final los estados (hover, focus, dark).
+La página se ve igual que antes en claro, en oscuro y en celular.
+
+Tamaños (medidos en Network):
+| Archivo                                  | Tamaño   | Transferido (gzip) |
+|------------------------------------------|----------|--------------------|
+| output.css de Tailwind (sin --minify)    | 25 KB    | -                  |
+| output.css de Tailwind (con --minify)    | 20 KB    | 4 KB               |
+| bootstrap.min.css (sitio v2.0)           | 226 KB   | 30 KB              |
+| bootstrap.bundle.min.js (sitio v2.0)     | 78 KB    | 23 KB              |
+
+Bootstrap carga 304 KB entre CSS y JS (53 KB transferidos) y Tailwind solo 20 KB (4 KB transferidos), porque solo trae las clases que uso.
+
+Comparativa:
+- Curva de aprendizaje: Bootstrap me pareció más fácil al principio, con btn, card y row ya tenía algo bonito. Con Tailwind me tocó aprender muchas clases y al principio el HTML se ve enredado, pero se parece mucho a CSS normal entonces se entiende rápido.
+- Personalización: en Bootstrap para poner los colores de Rueda Libre tuve que sobrescribir variables en styles.css. En Tailwind con @theme puse los colores y fuentes y ya me crea las clases, fue más fácil hacer algo con cara propia.
+- Tamaño final: Tailwind gana por mucho, 20 KB contra 304 KB de Bootstrap.
+- Casos de uso: Bootstrap sirve para hacer algo rápido que funcione, como un panel o una página interna, y trae JavaScript para modales, menús, etc. Tailwind sirve más cuando el diseño tiene que ser único, como esta landing.
+
+Recomendación para Rueda Libre: Tailwind. El cliente quiere un sitio que no se vea como todos los de Bootstrap, ya tenemos los colores y fuentes en @theme, el kit de componentes listo y el CSS pesa mucho menos, que importa porque casi todos entran desde el celular. Lo único es que cosas como el menú desplegable o los modales toca hacerlas aparte porque Tailwind no trae JavaScript.

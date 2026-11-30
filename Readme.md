@@ -22,6 +22,8 @@ Sitio publicado: https://andreaja2025.github.io/riwi-semana1/
 - Landing publicada: https://andreaja2025.github.io/riwi-semana1/nocturna/
 - `nocturna/componentes.html`: kit de componentes (botones, card, alertas y campos).
 - Kit publicado: https://andreaja2025.github.io/riwi-semana1/nocturna/componentes.html
+- Tema de marca con `@theme` en `src/input.css`, modo oscuro con `dark:` y tres clases de botón con `@apply`.
+- Para el CSS final minificado: `npm run build`.
 
 ## Estructura
 

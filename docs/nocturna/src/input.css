@@ -12,3 +12,18 @@
     --font-titulo: "Montserrat", sans-serif;
     --font-texto: "Open Sans", sans-serif;
 }
+
+/* botones del kit (solo estos tres con @apply) */
+@layer components {
+    .btn-principal {
+        @apply px-6 py-3 font-bold bg-farol text-azul rounded-xl shadow-md hover:bg-naranja focus:outline-none focus:ring-4 focus:ring-verde dark:focus:ring-crema;
+    }
+
+    .btn-secundario {
+        @apply px-6 py-3 font-bold bg-verde text-white rounded-xl shadow-md hover:bg-azul focus:outline-none focus:ring-4 focus:ring-farol dark:hover:bg-crema dark:hover:text-azul;
+    }
+
+    .btn-contorno {
+        @apply px-6 py-3 font-bold text-azul border-2 border-azul rounded-xl hover:bg-azul hover:text-crema focus:outline-none focus:ring-4 focus:ring-verde dark:text-farol dark:border-farol dark:hover:bg-farol dark:hover:text-azul dark:focus:ring-crema;
+    }
+}
