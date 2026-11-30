@@ -278,3 +278,16 @@ Qué encontré en output.css:
 Esto pasa porque Tailwind revisa mis archivos, mira qué clases escribí y solo genera esas. Las que no uso no las mete, por eso el archivo queda pequeño.
 
 Botones: hice tres, principal (amarillo), secundario (cyan) y de contorno (borde amarillo). Todos cambian de color con hover:. Como les quité el contorno del navegador con focus:outline-none, les puse un anillo con focus:ring-4 para que se note cuando llego
+
+
+Punto: Cards de rutas nocturnas
+
+En index.html hice la sección Rutas con las tres cards, una debajo de otra. Cada card tiene la imagen (w-full y h-48 para que todas midan lo mismo), la etiqueta del nivel, el nombre, la lista con distancia, duración y punto de encuentro, el precio grande y el botón principal de los botones que hice antes.
+
+Las etiquetas tienen un color por nivel: verde para Fácil, naranja para Medio y rojo para Difícil. Además dicen el nivel en texto, así no depende solo del color.
+
+En la lista puse el nombre del dato pequeño y en un color más clarito (text-xs, text-indigo-300) y el valor en negrita y más grande (font-bold, text-lg).
+
+Al pasar el mouse la card cambia el borde a amarillo y la sombra se hace más fuerte (hover:border-yellow-300 y hover:shadow-xl). No usé nada que la mueva, entonces el contenido se queda quieto.
+
+Las tres cards tienen las mismas clases, solo cambian los datos y el color de la etiqueta.
