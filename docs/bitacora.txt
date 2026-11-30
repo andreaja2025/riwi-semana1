@@ -277,7 +277,4 @@ Qué encontré en output.css:
 - bg-pink-500 (no la uso): no aparece.
 Esto pasa porque Tailwind revisa mis archivos, mira qué clases escribí y solo genera esas. Las que no uso no las mete, por eso el archivo queda pequeño.
 
-Botones: hice tres, principal (amarillo), secundario (cyan) y de contorno (borde amarillo). Todos cambian de color con hover:. Como les quité el contorno del navegador con focus:outline-none, les puse un anillo con focus:ring-4 para que se note cuando llego con Tab.
-Los probé con el teclado: con Tab voy pasando por cada botón y se ve el anillo.
-
-Subo src/output.css al repo porque GitHub Pages no corre la CLI, entonces necesita el archivo ya generado.
+Botones: hice tres, principal (amarillo), secundario (cyan) y de contorno (borde amarillo). Todos cambian de color con hover:. Como les quité el contorno del navegador con focus:outline-none, les puse un anillo con focus:ring-4 para que se note cuando llego
