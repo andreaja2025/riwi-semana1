@@ -249,3 +249,18 @@ Pruebas realizadas:
 - Verifiqué box-sizing en Computed.
 - Revisé que las imágenes no se salieran de las tarjetas.
 - Comprobé el menú en una fila y el formulario en una pantalla pequeña.
+
+
+SEMANA 3 - SESIÓN 7: TAILWIND CSS
+
+Punto: Prototipo nocturno con Play CDN
+
+Creé la carpeta nocturna/ con prototipo.html y le puse el script del Play CDN de Tailwind. Ahí armé la sección principal de Rueda Nocturna con la etiqueta, el título (un solo h1), el subtítulo, los dos datos (3 rutas y Desde $55.000) y el botón Inscríbete. No usé style ni clases de Bootstrap, solo clases de Tailwind.
+
+Para que se vea bien en celular usé sm:, md: y lg:, por ejemplo el título crece en pantallas grandes y los dos datos se ponen uno al lado del otro desde sm.
+
+El botón en Bootstrap (semana 2): usé btn btn-naranja-pedal btn-lg. La clase btn ya me daba casi todo y para los colores tuve que crear .btn-naranja-pedal en styles.css cambiando las variables de Bootstrap.
+
+El botón en Tailwind (hoy): lo hice con clases sueltas: bg-orange-400, text-slate-900, font-bold, uppercase, px-8, py-3, rounded-lg y hover:bg-orange-300. No tuve que escribir nada de CSS.
+
+Diferencia clave: Bootstrap ya trae los componentes hechos y uno los personaliza, en cambio Tailwind no trae componentes, trae clases pequeñas y uno arma el diseño juntándolas. Con Tailwind el HTML queda más largo pero el diseño queda más propio.
