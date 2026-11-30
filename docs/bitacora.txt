@@ -315,3 +315,31 @@ Las rutas van en grid grid-cols-3 gap-8.
 Para los 4 pasos de ¿Cómo funciona? usé grid grid-cols-4 y no flex, porque quiero que las cuatro cajas midan lo mismo y queden alineadas como columnas, y con grid eso sale solo. Con flex me tocaba ponerle el ancho a cada una.
 El footer tiene tres bloques (marca, horario y contacto) con flex y justify-between.
 Los botones y las cards los copié tal cual de componentes.html, sin cambiarles clases. Quité la sección de botones de la landing porque ya está en la página de componentes.
+
+
+Punto: Responsive (mobile-first)
+
+Lo que se rompía a 360 px:
+- El header no cabía: el logo se partía en dos líneas, los enlaces se salían y el botón Inscríbete quedaba por fuera de la pantalla.
+- Salía scroll horizontal.
+- El título Rueda Nocturna era muy grande y se cortaba.
+- Las 3 cards de rutas quedaban súper flacas y cortadas.
+- Los 4 pasos quedaban con el texto de una palabra por línea.
+
+Lo que cambié:
+- Clases sin prefijo para el celular y sm:, md: y lg: para pantallas más grandes.
+- Rutas: grid-cols-1, sm:grid-cols-2 y lg:grid-cols-3.
+- Pasos: grid-cols-1, sm:grid-cols-2 y lg:grid-cols-4.
+- Header: flex-col en el celular y md:flex-row desde md. Los enlaces tienen hidden y md:flex, así en el celular solo se ve el logo y el botón Inscríbete.
+- Título: text-5xl, md:text-6xl y lg:text-7xl. Los h2 text-3xl y md:text-4xl.
+- Relleno de las secciones: px-4 py-12 en el celular y md:px-8 md:py-16 en pantallas grandes.
+- La franja y el footer también pasan de columna (flex-col) a fila (md:flex-row).
+
+Pruebas en modo dispositivo:
+
+| Ancho   | Header                          | Rutas       | Pasos       | Scroll horizontal |
+|---------|---------------------------------|-------------|-------------|-------------------|
+| 360 px  | Apilado, solo logo y botón      | 1 columna   | 1 columna   | No                |
+| 768 px  | En fila con enlaces y botón     | 2 columnas  | 2 columnas  | No                |
+| 1024 px | En fila con enlaces y botón     | 3 columnas  | 4 columnas  | No                |
+| 1280 px | En fila con enlaces y botón     | 3 columnas  | 4 columnas  | No                |
