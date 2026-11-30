@@ -291,3 +291,16 @@ En la lista puse el nombre del dato pequeño y en un color más clarito (text-xs
 Al pasar el mouse la card cambia el borde a amarillo y la sombra se hace más fuerte (hover:border-yellow-300 y hover:shadow-xl). No usé nada que la mueva, entonces el contenido se queda quieto.
 
 Las tres cards tienen las mismas clases, solo cambian los datos y el color de la etiqueta.
+
+
+Punto: Kit de componentes v0.1
+
+Creé componentes.html con todo el kit: los tres botones, una card, tres alertas (información, éxito y advertencia) y dos campos (correo y celular).
+Las alertas tienen fondo clarito, un borde grueso a la izquierda (border-l-8), el título en negrita y el texto. A la de éxito le puse role="alert" para que el lector de pantalla la lea como aviso.
+Los campos tienen su label con for igual al id del input, borde, relleno, placeholder de ejemplo, un texto de ayuda abajo y cuando les doy clic o llego con Tab se pone el borde amarillo y el anillo cyan.
+
+Reglas del kit:
+- Bordes: todo usa rounded-xl (botones, cards, alertas, campos y etiquetas). En index.html cambié los rounded-full y rounded-2xl para que quede igual.
+- Espaciado: botones y campos con py-3 (px-6 los botones, px-4 los campos), cajas por dentro con p-5, separación entre cosas con gap-4 o space-y-4.
+- Colores: fondo indigo-950, cajas indigo-900 con borde indigo-700, amarillo yellow-300 para lo principal, cyan para lo secundario y el foco (focus:ring-4 focus:ring-cyan-300). Verde, naranja y rojo solo para niveles y alertas.
+- Bordes de 2px (border-2) en cards, campos y botón de contorno.
