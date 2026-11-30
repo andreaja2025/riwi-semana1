@@ -1,1 +1,14 @@
 @import "tailwindcss";
+
+/* colores y fuentes de Rueda Libre */
+@theme {
+    --color-verde: #1E7A4F;
+    --color-naranja: #F39A2B;
+    --color-azul: #14213D;
+    --color-crema: #FAF6EF;
+    --color-gris: #5B6470;
+    --color-farol: #FFD166;
+
+    --font-titulo: "Montserrat", sans-serif;
+    --font-texto: "Open Sans", sans-serif;
+}

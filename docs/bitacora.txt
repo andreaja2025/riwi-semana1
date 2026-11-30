@@ -343,3 +343,30 @@ Pruebas en modo dispositivo:
 | 768 px  | En fila con enlaces y botón     | 2 columnas  | 2 columnas  | No                |
 | 1024 px | En fila con enlaces y botón     | 3 columnas  | 4 columnas  | No                |
 | 1280 px | En fila con enlaces y botón     | 3 columnas  | 4 columnas  | No                |
+
+
+Punto: Tema de marca y modo oscuro
+
+En src/input.css agregué @theme con los colores de Rueda Libre y el nuevo Amarillo Farol:
+--color-verde (#1E7A4F), --color-naranja (#F39A2B), --color-azul (#14213D), --color-crema (#FAF6EF), --color-gris (#5B6470) y --color-farol (#FFD166).
+Y las fuentes: --font-titulo (Montserrat) y --font-texto (Open Sans), que cargo desde Google Fonts en el head.
+Con eso Tailwind me crea clases como bg-azul, text-farol, font-titulo, etc.
+
+Cambié todos los colores de Tailwind (indigo, yellow, cyan...) por los de la marca en index.html y componentes.html. Solo dejé white en el fondo de las cards.
+Ahora el modo claro es fondo crema con texto azul, y con dark: (que sigue lo que tenga el sistema) pasa a fondo azul noche con textos crema y títulos en amarillo farol. Le puse dark: a fondos, textos, cards, bordes y campos.
+
+Contraste en modo oscuro (fondo Azul Noche #14213D):
+
+| Combinación                    | Contraste | ¿Cumple 4.5:1?               |
+|--------------------------------|-----------|------------------------------|
+| Crema sobre Azul Noche         | 14.83:1   | Sí                           |
+| Amarillo Farol sobre Azul Noche| 11.08:1   | Sí                           |
+| Crema al 70% sobre Azul Noche  | 7.88:1    | Sí                           |
+| Azul Noche sobre Amarillo Farol| 11.08:1   | Sí (botón principal)         |
+| Blanco sobre Verde Ruta        | 5.31:1    | Sí (botón secundario)        |
+| Verde Ruta sobre Azul Noche    | 3.01:1    | No                           |
+| Gris Asfalto sobre Azul Noche  | 2.66:1    | No                           |
+
+Lo que corregí: en modo claro los títulos y precios son verdes y los textos secundarios grises, pero en oscuro no se leían. Por eso en oscuro los cambié con dark:text-farol (títulos y precios) y dark:text-crema/70 (textos secundarios).
+
+Lo probé con DevTools en Rendering, poniendo prefers-color-scheme: dark, y todas las secciones cambian. Quitándolo vuelve al modo claro normal.
