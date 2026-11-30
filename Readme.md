@@ -17,6 +17,9 @@ Sitio publicado: https://andreaja2025.github.io/riwi-semana1/
 - Carpeta `nocturna/`: landing de la campaña **Rueda Nocturna**.
 - `nocturna/prototipo.html`: sección principal hecha con el Play CDN de Tailwind, solo con clases de utilidad y responsive con `sm:`, `md:` y `lg:`.
 - Prototipo publicado: https://andreaja2025.github.io/riwi-semana1/nocturna/prototipo.html
+- `nocturna/index.html`: proyecto con la CLI de Tailwind (usa `src/output.css`), sección principal y botones principal, secundario y de contorno.
+- Para generar el CSS: entrar a `docs/nocturna/`, correr `npm install` y luego `npm run dev`.
+- Landing publicada: https://andreaja2025.github.io/riwi-semana1/nocturna/
 
 ## Estructura
 

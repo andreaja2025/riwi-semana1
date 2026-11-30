@@ -264,3 +264,20 @@ El botón en Bootstrap (semana 2): usé btn btn-naranja-pedal btn-lg. La clase b
 El botón en Tailwind (hoy): lo hice con clases sueltas: bg-orange-400, text-slate-900, font-bold, uppercase, px-8, py-3, rounded-lg y hover:bg-orange-300. No tuve que escribir nada de CSS.
 
 Diferencia clave: Bootstrap ya trae los componentes hechos y uno los personaliza, en cambio Tailwind no trae componentes, trae clases pequeñas y uno arma el diseño juntándolas. Con Tailwind el HTML queda más largo pero el diseño queda más propio.
+
+
+Punto: Del prototipo al proyecto real (CLI y botones)
+
+Instalé Node.js y dentro de nocturna/ corrí npm install tailwindcss @tailwindcss/cli. Creé src/input.css con @import "tailwindcss"; y un .gitignore con node_modules/ para que no se suba esa carpeta (pesa un montón).
+Para generar el CSS uso: npx @tailwindcss/cli -i ./src/input.css -o ./src/output.css --watch (también lo dejé como npm run dev para no escribir todo eso). Mientras está en --watch, cada vez que guardo el html se actualiza output.css solo.
+Pasé la sección principal del prototipo a index.html y ahí enlacé src/output.css en vez del Play CDN.
+
+Qué encontré en output.css:
+- bg-yellow-300 (sí la uso): aparece.
+- bg-pink-500 (no la uso): no aparece.
+Esto pasa porque Tailwind revisa mis archivos, mira qué clases escribí y solo genera esas. Las que no uso no las mete, por eso el archivo queda pequeño.
+
+Botones: hice tres, principal (amarillo), secundario (cyan) y de contorno (borde amarillo). Todos cambian de color con hover:. Como les quité el contorno del navegador con focus:outline-none, les puse un anillo con focus:ring-4 para que se note cuando llego con Tab.
+Los probé con el teclado: con Tab voy pasando por cada botón y se ve el anillo.
+
+Subo src/output.css al repo porque GitHub Pages no corre la CLI, entonces necesita el archivo ya generado.
